@@ -22,6 +22,7 @@ permissions:
   contents: read
 jobs:
   cleanup:
+    name: JDK 17 regression
     if: github.repository == 'taowenjun/paimon'
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -38,7 +39,7 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '8'
+          java-version: '17'
           cache: maven
       - name: Build reactor dependencies
         run: mvn -B -pl paimon-lance -am -DskipTests install
@@ -48,6 +49,6 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: reader-cleanup-evidence
+          name: reader-cleanup-evidence-jdk17
           path: cleanup-evidence
           retention-days: 14
