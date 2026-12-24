@@ -16,7 +16,7 @@
 name: Reader cleanup regression (fork only)
 on:
   push:
-    branches: [paimon-lance-reader-cleanup]
+    branches: [paimon-lance-reader-cleanup-ci]
   workflow_dispatch:
 permissions:
   contents: read
@@ -33,7 +33,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 3
+          fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-java@v4
         with:
